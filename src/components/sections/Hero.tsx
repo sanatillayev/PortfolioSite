@@ -177,7 +177,7 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.7 }}
           >
-            Tashkent 🇺🇿 &middot; Open to remote
+            Freelance iOS Developer in Tashkent 🇺🇿 &middot; Open to remote worldwide
           </motion.p>
           <motion.div
             className="flex items-center justify-center gap-4"
