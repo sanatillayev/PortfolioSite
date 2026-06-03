@@ -3,6 +3,25 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
+const faqs = [
+  {
+    q: 'Are you available for remote iOS work?',
+    a: 'Yes. I am based in Tashkent, Uzbekistan and work remotely with teams worldwide on iOS projects, both freelance and full-time.',
+  },
+  {
+    q: 'What iOS technologies do you specialize in?',
+    a: 'Swift, SwiftUI, and UIKit with Clean Architecture, plus Core Bluetooth, networking, and App Store release engineering. I have also shipped cross-platform features with Kotlin Multiplatform.',
+  },
+  {
+    q: 'What kinds of apps have you shipped?',
+    a: 'Over 20 apps across fintech, healthtech, crypto, logistics, and food & beverage — 15 of them live on the App Store, including payments super-apps, crypto wallets, clinical tools, and fleet-management apps.',
+  },
+  {
+    q: 'How can I hire you for an iOS project?',
+    a: 'Email sanatillayevbilol@gmail.com or reach out on LinkedIn. I take on freelance and contract iOS engagements as well as full-time remote roles.',
+  },
+]
+
 export default function Contact() {
   const [copied, setCopied] = useState(false)
   const email = 'sanatillayevbilol@gmail.com'
@@ -95,6 +114,31 @@ export default function Contact() {
         >
           Tashkent, Uzbekistan 🇺🇿 &middot; Open to remote opportunities worldwide.
         </motion.p>
+
+        {/* FAQ — mirrors the FAQPage structured data in JsonLd.tsx */}
+        <motion.div
+          className="mt-24 text-left"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          <h3 className="text-center text-apple-dark/40 text-xs font-mono uppercase tracking-widest mb-10">
+            Frequently asked
+          </h3>
+          <dl className="space-y-8">
+            {faqs.map((item) => (
+              <div key={item.q} className="border-t border-apple-dark/10 pt-6">
+                <dt className="text-apple-dark font-semibold text-base md:text-lg mb-2">
+                  {item.q}
+                </dt>
+                <dd className="text-apple-dark/60 text-sm md:text-base leading-relaxed">
+                  {item.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
       </div>
 
       {/* Footer */}
